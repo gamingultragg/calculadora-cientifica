@@ -376,6 +376,48 @@
     try { await navigator.clipboard.writeText(location.origin + location.pathname + "?" + p.toString()); $("gf-share").textContent = "¡Enlace copiado!"; } catch { $("gf-share").textContent = "No se pudo copiar"; }
     setTimeout(() => ($("gf-share").textContent = "Copiar enlace"), 1800);
   });
+  // PDF: el gráfico se redibuja un instante con colores de papel (aunque la página esté en modo oscuro) y se vuelve a dejar como estaba.
+  $("gf-pdf").addEventListener("click", async () => {
+    const btn = $("gf-pdf");
+    if (btn.disabled || !fns.length) return;
+    btn.disabled = true;
+    btn.textContent = "Generando PDF…";
+    const root = document.documentElement.style;
+    try {
+      if (!window.CCPdf) {
+        await new Promise((ok, fail) => {
+          const s = document.createElement("script");
+          s.src = "/assets/js/pdf-export.js";
+          s.onload = ok;
+          s.onerror = fail;
+          document.head.appendChild(s);
+        });
+      }
+      root.setProperty("--color-border", "#d1d5db");
+      root.setProperty("--color-text-muted", "#4b5563");
+      root.setProperty("--color-text", "#111827");
+      draw();
+      const copy = document.createElement("canvas");
+      copy.width = canvas.width;
+      copy.height = canvas.height;
+      copy.getContext("2d").drawImage(canvas, 0, 0);
+      root.removeProperty("--color-border");
+      root.removeProperty("--color-text-muted");
+      root.removeProperty("--color-text");
+      draw();
+      await window.CCPdf.fromImage({
+        title: "Graficador de funciones",
+        canvas: copy,
+        lines: fns.map((fn) => `f${fn.index + 1}(x) = ${fn.src}`).concat([`Tramo mostrado: x de ${fmt(+view.x0.toFixed(4))} a ${fmt(+view.x1.toFixed(4))}`]),
+      });
+      btn.textContent = "¡PDF descargado!";
+    } catch {
+      btn.textContent = "No se pudo generar el PDF";
+    } finally {
+      ["--color-border", "--color-text-muted", "--color-text"].forEach((k) => root.removeProperty(k));
+      setTimeout(() => { btn.textContent = "Descargar PDF"; btn.disabled = false; }, 2200);
+    }
+  });
   window.addEventListener("resize", resize);
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
 

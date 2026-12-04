@@ -194,7 +194,10 @@
         <div id="cc-history-card" class="surface rounded-2xl p-5 shadow-sm">
           <div class="flex items-center justify-between gap-3">
             <h2 class="font-display font-semibold text-lg">Historial</h2>
-            <button type="button" id="cc-history-clear" class="cc-copy" hidden>Borrar historial</button>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button type="button" id="cc-history-pdf" class="cc-copy" hidden aria-label="Descargar el historial de cuentas como archivo PDF">Descargar PDF</button>
+              <button type="button" id="cc-history-clear" class="cc-copy" hidden>Borrar historial</button>
+            </div>
           </div>
           <p id="cc-history-empty" class="mt-2 text-sm text-[var(--color-text-muted)]">
             Todavía no hay cálculos. Cada vez que presiones <strong>=</strong> queda guardado acá, solo en tu navegador.

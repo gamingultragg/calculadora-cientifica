@@ -275,6 +275,7 @@
   const historyEl = document.getElementById("cc-history");
   const historyEmptyEl = document.getElementById("cc-history-empty");
   const historyClearBtn = document.getElementById("cc-history-clear");
+  const historyPdfBtn = document.getElementById("cc-history-pdf");
   let history = [];
   try {
     const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
@@ -337,6 +338,17 @@
     });
     if (historyEmptyEl) historyEmptyEl.hidden = history.length > 0;
     if (historyClearBtn) historyClearBtn.hidden = history.length === 0;
+    if (historyPdfBtn) historyPdfBtn.hidden = history.length === 0;
+  }
+
+  // Descargar el historial como PDF (el generador se carga recién al tocar el botón; ver copy-result.js).
+  if (historyPdfBtn) {
+    historyPdfBtn.addEventListener("click", () => {
+      if (!window.ccPdf) return;
+      window.ccPdf.run(historyPdfBtn, (lib) =>
+        lib.fromHistory({ title: "Calculadora científica: mis cuentas", rows: history.map((h) => ({ label: toDisplay(h.expr), result: h.res })), note: "Cuentas guardadas en este navegador, de la más reciente a la más antigua." })
+      );
+    });
   }
 
   if (historyClearBtn) {

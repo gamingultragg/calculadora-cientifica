@@ -244,7 +244,20 @@
   histClear.type = "button";
   histClear.className = "cc-copy";
   histClear.textContent = "Borrar historial";
-  histBox.append(histSummary, histList, histClear);
+  const histPdf = document.createElement("button");
+  histPdf.type = "button";
+  histPdf.className = "cc-copy";
+  histPdf.textContent = "Descargar PDF";
+  histPdf.dataset.copyLabel = "Descargar PDF";
+  histPdf.setAttribute("aria-label", "Descargar el historial de cuentas como archivo PDF");
+  // Descargar el historial como PDF (el generador se carga recién al tocar el botón; ver copy-result.js).
+  histPdf.addEventListener("click", () => {
+    if (!window.ccPdf) return;
+    window.ccPdf.run(histPdf, (lib) =>
+      lib.fromHistory({ title: "Calculadora básica: mis cuentas", rows: loadHistory().map((e) => ({ label: e.f.e || "", result: e.r })), note: "Cuentas guardadas en este navegador, de la más reciente a la más antigua." })
+    );
+  });
+  histBox.append(histSummary, histList, histPdf, histClear);
   const pad = document.querySelector("[data-action='equals']");
   const padSection = pad && pad.closest("section");
   if (padSection) padSection.append(histBox);

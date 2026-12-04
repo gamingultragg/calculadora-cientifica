@@ -2,7 +2,7 @@
  * Estrategia: precarga del sitio (páginas + CSS + JS) para que funcione sin conexión;
  * red primero con respaldo en caché; tipografías de Google en caché "stale-while-revalidate".
  * No intercepta anuncios, analítica ni nada de otros orígenes (salvo las tipografías). */
-const VERSION = "140d35766f";
+const VERSION = "ded0ac22e6";
 const CACHE = "cc-" + VERSION;
 const FONTS = "cc-fonts-v1";
 const PRECACHE = [
@@ -227,6 +227,7 @@ const PRECACHE = [
  "/assets/js/copy-result.js",
  "/assets/js/favorites.js",
  "/assets/js/main.js",
+ "/assets/js/pdf-export.js",
  "/assets/js/pwa.js",
  "/assets/js/theme.js",
  "/calculadoras/estadistica/calculadora-de-error-absoluto-y-relativo/script.js",

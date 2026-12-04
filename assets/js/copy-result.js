@@ -1,7 +1,9 @@
 /**
  * copy-result.js — Acciones sobre el resultado de las calculadoras.
  *  - Paneles de resultado (id terminado en "-result-panel"): se agrega una fila debajo del panel,
- *    visible solo mientras el panel está visible, con: Copiar resultado · Copiar enlace · Imprimir.
+ *    visible solo mientras el panel está visible, con: Copiar resultado · Copiar enlace · Imprimir · Descargar PDF.
+ *  - "Descargar PDF" carga bajo demanda /assets/js/pdf-export.js (todo en el navegador) y baja el informe del cálculo.
+ *    Otras páginas (calculadora básica, científica y graficador) usan window.ccPdf.load() para sus propios botones.
  *  - "Copiar enlace" arma una URL con los valores cargados (?capital=100000&tasa=24…); al abrirla,
  *    los campos se completan solos y se calcula (ver applyQueryParams).
  *  - Botones con data-copy-target="<id>": copian el texto de ese elemento (científica y básica).
@@ -43,6 +45,47 @@
       return false;
     }
   }
+
+  // ---- PDF del cálculo (módulo que se carga recién al tocar el botón) ----------------------------
+  let pdfPromise = null;
+  window.ccPdf = {
+    load() {
+      if (window.CCPdf) return Promise.resolve(window.CCPdf);
+      if (!pdfPromise) {
+        pdfPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "/assets/js/pdf-export.js";
+          s.onload = () => resolve(window.CCPdf);
+          s.onerror = () => {
+            pdfPromise = null;
+            reject(new Error("No se pudo cargar el generador de PDF"));
+          };
+          document.head.appendChild(s);
+        });
+      }
+      return pdfPromise;
+    },
+    // Envuelve la acción de un botón: muestra "Generando…" y avisa si falla.
+    async run(btn, action) {
+      const label = btn.dataset.copyLabel || btn.textContent;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = "Generando PDF…";
+      try {
+        const lib = await window.ccPdf.load();
+        await action(lib);
+        btn.textContent = "¡PDF descargado!";
+        btn.classList.add("cc-copy--ok");
+      } catch (e) {
+        btn.textContent = "No se pudo generar el PDF";
+      }
+      setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove("cc-copy--ok");
+        btn.disabled = false;
+      }, 2200);
+    },
+  };
 
   function wire(btn, getText) {
     const original = btn.textContent;
@@ -285,13 +328,15 @@
     row.className = "cc-copy-row";
     const copy = makeButton("Copiar resultado", "Copiar el resultado al portapapeles");
     const link = makeButton("Copiar enlace", "Copiar un enlace a esta calculadora con los valores cargados");
-    const print = makeButton("Imprimir", "Imprimir o guardar el resultado como PDF");
-    row.append(copy, link, print);
+    const print = makeButton("Imprimir", "Imprimir esta página");
+    const pdf = makeButton("Descargar PDF", "Descargar el cálculo (datos, resultado y fórmulas) como archivo PDF");
+    row.append(copy, link, print, pdf);
     panel.insertAdjacentElement("afterend", row);
     setupHistory(panel, row);
     wire(copy, () => panel.innerText || panel.textContent);
     wire(link, shareUrl);
     print.addEventListener("click", () => window.print());
+    pdf.addEventListener("click", () => window.ccPdf.run(pdf, (lib) => lib.fromPanel(panel, { shareUrl: shareUrl() })));
 
     const sync = () => {
       row.hidden = panel.classList.contains("hidden");

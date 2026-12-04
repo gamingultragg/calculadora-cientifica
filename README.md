@@ -668,6 +668,17 @@ servido en local (`http://localhost:8099`). Se commitean porque el sitio es est�
 luego `build-formularios-pdf.py`, y revisar que cada PDF siga teniendo 1 página.** Cada formulario tiene botones "Descargar PDF" e "Imprimir";
 el índice lista las descargas directas; el JSON-LD referencia el PDF (`encoding`).
 
+## Descargar el cálculo en PDF (2026-12-04)
+
+Cada calculadora con panel de resultado suma un botón **Descargar PDF** en la fila de acciones (Copiar resultado · Copiar enlace · Imprimir · Descargar PDF).
+- `assets/js/pdf-export.js` (se carga recién al tocar el botón, vía `window.ccPdf.load()` de `copy-result.js`; entra en la precarga del service worker). Arma el informe
+  —datos ingresados (campos visibles con su etiqueta), resultado (recorre el DOM del panel: filas `dt/dd`, tablas, gráficos `<canvas>`, `<sup>/<sub>` a Unicode),
+  fórmulas del bloque de ayuda y enlace para repetir el cálculo—, lo dibuja en páginas A4 (1240×1754 px, 150 ppp) con `<canvas>` y escribe un PDF mínimo a mano
+  (cada página es una imagen JPEG; el texto no es seleccionable). Todo ocurre en el navegador: no se envía ningún dato.
+- Calculadora básica y científica: botón en el historial (`CCPdf.fromHistory`). Graficador: botón en la barra del gráfico (`CCPdf.fromImage`; lo redibuja un instante con colores de papel).
+- Las calculadoras con filas dinámicas (adaptador `window.ccHistory`) agregan su etiqueta a "Datos ingresados". Tablas largas: hasta 600 filas, con encabezado repetido.
+- Pruebas: `tools/tests/pdf.test.mjs` (xref con offsets exactos, título UTF-16, sup/sub). Smoke test hecho en el navegador sobre ~80 calculadoras (0 errores).
+
 ## Cuentas de usuario (2026-11-12)
 
 Cuentas **opcionales** con ingreso con Google y con mail + contraseña, aceptación de los términos y sincronización de favoritas,

@@ -679,6 +679,13 @@ Cada calculadora con panel de resultado suma un botón **Descargar PDF** en la f
 - Las calculadoras con filas dinámicas (adaptador `window.ccHistory`) agregan su etiqueta a "Datos ingresados". Tablas largas: hasta 600 filas, con encabezado repetido.
 - Pruebas: `tools/tests/pdf.test.mjs` (xref con offsets exactos, título UTF-16, sup/sub). Smoke test hecho en el navegador sobre ~80 calculadoras (0 errores).
 
+## Bing e IndexNow (2026-12-04)
+
+Bing manda más visitas que Google (~150 vs ~19 en 3 meses según Cloudflare Web Analytics). El sitio está dado de alta en **Bing Webmaster Tools** (cuenta Google gamingultragg, verificado con la meta `msvalidate.01` de la home; sitemap enviado).
+- **IndexNow:** `scripts/indexnow.py` avisa a Bing/Yandex/Naver/Seznam de las URLs del sitemap (o de las que se pasen por argumento). La clave es el único `<32 hex>.txt` de la raíz (público a propósito). Correrlo después de publicar páginas nuevas. Google no usa IndexNow.
+- Bing además permite 100 URLs/día a mano en Webmaster Tools > Envío de URL.
+- Para ver tráfico real por fecha: Cloudflare Web Analytics (la API GraphQL `rumPageloadEventsAdaptiveGroups` admite como máximo 13 semanas por consulta; los días viejos vienen muestreados de a 10).
+
 ## Cuentas de usuario (2026-11-12)
 
 Cuentas **opcionales** con ingreso con Google y con mail + contraseña, aceptación de los términos y sincronización de favoritas,

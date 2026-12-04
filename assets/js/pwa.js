@@ -19,6 +19,7 @@
     deferred = null;
     const b = document.getElementById("cc-install");
     if (b) b.remove();
+    document.documentElement.classList.remove("cc-can-install");
   });
 
   // El botón vive en el encabezado, junto a "Ingresar" y al tema (account.js arma ese contenedor, así que se espera un instante).
@@ -32,6 +33,7 @@
       return;
     }
     const btn = document.createElement("button");
+    document.documentElement.classList.add("cc-can-install");
     btn.id = "cc-install";
     btn.type = "button";
     btn.className = "cc-acc-btn cc-install-btn";
@@ -50,6 +52,7 @@
       }
       deferred = null;
       btn.remove();
+      document.documentElement.classList.remove("cc-can-install");
     });
     const slot = document.getElementById("cc-account-slot");
     if (slot) {

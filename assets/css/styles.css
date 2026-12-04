@@ -288,6 +288,8 @@ details.help-accordion > summary { min-height: 2.75rem; }
 @media (max-width: 420px) { .cc-acc-label { display: none; } .cc-acc-btn { padding: 0 0.6rem; } }
 .cc-install-btn { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .cc-install-btn:hover { filter: brightness(1.08); }
+/* En pantallas angostas, mientras el botón de instalar está visible, el logo pierde la palabra "Científica" para que entren todos los botones del encabezado. */
+@media (max-width: 440px) { html.cc-can-install header > div > a > span:last-child { display: none; } }
 @media (max-width: 560px) { .cc-install-label { display: none; } .cc-install-btn { width: 2.5rem; padding: 0; justify-content: center; } }
 
 

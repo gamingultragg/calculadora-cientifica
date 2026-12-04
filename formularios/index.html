@@ -74,16 +74,16 @@
 .fx-links a { color: var(--color-primary-link); text-decoration: underline; }
 .fx-note { margin-top: .4rem; font-size: .78rem; color: var(--color-text-muted); }
 @media print {
-  @page { size: A4; margin: 11mm; }
+  @page { size: A4; margin: 9mm; }
   header, footer, #back-to-home, #back-to-top, .no-print, nav[aria-label="Breadcrumb"], .cc-acc-btn, .cc-acc-wrap, .cc-ad { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   main { max-width: none !important; padding: 0 !important; }
-  h1 { font-size: 15pt !important; margin: 0 0 3mm !important; color: #000 !important; }
+  h1 { font-size: 14pt !important; margin: 0 0 2mm !important; color: #000 !important; }
   .fx-intro { display: none; }
-  .fx-grid { columns: 2; column-gap: 7mm; }
-  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 2.2mm 3mm; margin-bottom: 3.5mm; border-radius: 3px !important; }
-  .fx-card h2 { font-size: 9.5pt; color: #000 !important; }
-  .fx-row { font-size: 7.8pt; padding: .6mm 0; border-color: #bbb; }
+  .fx-grid { columns: 2; column-gap: 6mm; margin-top: 0 !important; }
+  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 1.6mm 2.6mm; margin-bottom: 2.4mm; border-radius: 3px !important; }
+  .fx-card h2 { font-size: 9pt; margin-bottom: .8mm; color: #000 !important; }
+  .fx-row { font-size: 7.3pt; padding: .35mm 0; border-color: #bbb; }
   .fx-l, .fx-f { color: #000 !important; }
   .fx-links, .fx-note { display: none; }
   .fx-print-foot { display: block !important; font-size: 7pt; color: #444; margin-top: 2mm; }
@@ -150,10 +150,20 @@
       </a>
     </div>
     <section class="mt-8 surface rounded-2xl p-5 text-sm text-[var(--color-text-muted)] leading-relaxed">
+      <h2 class="font-display font-semibold text-lg text-[var(--color-text)] mb-2">Descargas directas (PDF, una hoja A4)</h2>
+      <ul class="space-y-1">
+        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-matematica.pdf" download>⬇ Formulario de Matemática (PDF)</a></li>
+        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-fisica.pdf" download>⬇ Formulario de Física (PDF)</a></li>
+        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-quimica.pdf" download>⬇ Formulario de Química (PDF)</a></li>
+        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-estadistica.pdf" download>⬇ Formulario de Estadística y Probabilidad (PDF)</a></li>
+        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-finanzas.pdf" download>⬇ Formulario de Finanzas y Vida Cotidiana (PDF)</a></li>
+      </ul>
+    </section>
+    <section class="mt-4 surface rounded-2xl p-5 text-sm text-[var(--color-text-muted)] leading-relaxed">
       <h2 class="font-display font-semibold text-lg text-[var(--color-text)] mb-1">Para docentes y estudiantes</h2>
       <ul class="list-disc list-inside space-y-1">
         <li>Podés imprimir las hojas para tus clases o compartir el enlace en el aula virtual: no hace falta registrarse.</li>
-        <li>Para guardar un PDF, usá "Imprimir" y elegí "Guardar como PDF" como destino.</li>
+        <li>Los PDF se pueden descargar, imprimir y compartir libremente; si los usás en clase, agradecemos que cites calculadoracientifica.com.ar.</li>
         <li>Si falta una fórmula o hay algún error, escribinos desde <a class="text-[var(--color-primary-link)] hover:underline" href="/contacto/">Contacto</a>.</li>
       </ul>
     </section>

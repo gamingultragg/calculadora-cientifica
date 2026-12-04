@@ -27,16 +27,16 @@ STYLE = """<style>
 .fx-links a { color: var(--color-primary-link); text-decoration: underline; }
 .fx-note { margin-top: .4rem; font-size: .78rem; color: var(--color-text-muted); }
 @media print {
-  @page { size: A4; margin: 11mm; }
+  @page { size: A4; margin: 9mm; }
   header, footer, #back-to-home, #back-to-top, .no-print, nav[aria-label="Breadcrumb"], .cc-acc-btn, .cc-acc-wrap, .cc-ad { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   main { max-width: none !important; padding: 0 !important; }
-  h1 { font-size: 15pt !important; margin: 0 0 3mm !important; color: #000 !important; }
+  h1 { font-size: 14pt !important; margin: 0 0 2mm !important; color: #000 !important; }
   .fx-intro { display: none; }
-  .fx-grid { columns: 2; column-gap: 7mm; }
-  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 2.2mm 3mm; margin-bottom: 3.5mm; border-radius: 3px !important; }
-  .fx-card h2 { font-size: 9.5pt; color: #000 !important; }
-  .fx-row { font-size: 7.8pt; padding: .6mm 0; border-color: #bbb; }
+  .fx-grid { columns: 2; column-gap: 6mm; margin-top: 0 !important; }
+  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 1.6mm 2.6mm; margin-bottom: 2.4mm; border-radius: 3px !important; }
+  .fx-card h2 { font-size: 9pt; margin-bottom: .8mm; color: #000 !important; }
+  .fx-row { font-size: 7.3pt; padding: .35mm 0; border-color: #bbb; }
   .fx-l, .fx-f { color: #000 !important; }
   .fx-links, .fx-note { display: none; }
   .fx-print-foot { display: block !important; font-size: 7pt; color: #444; margin-top: 2mm; }
@@ -202,8 +202,11 @@ def sub(pattern, repl, text, flags=0):
     return new
 
 
-def make_page(path_slug, title, desc, h1, main_html, jsonld_name, crumbs):
+def make_page(path_slug, title, desc, h1, main_html, jsonld_name, crumbs, pdf=None):
     url = f"{BASE}/formularios/{path_slug}/" if path_slug else f"{BASE}/formularios/"
+    pdf_ld = ""
+    if pdf:
+        pdf_ld = f'\n      "encoding": {{ "@type": "MediaObject", "contentUrl": "{BASE}{pdf}", "encodingFormat": "application/pdf" }},'
     s = TEMPLATE
     s = sub(r"<title>.*?</title>", f"<title>{E(title)} | Calculadora Científica</title>", s)
     s = sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{E(desc)}" />', s)
@@ -225,7 +228,7 @@ def make_page(path_slug, title, desc, h1, main_html, jsonld_name, crumbs):
       "description": "{E(desc)}",
       "inLanguage": "es-AR",
       "learningResourceType": "Formulario",
-      "isAccessibleForFree": true,
+      "isAccessibleForFree": true,{pdf_ld}
       "educationalLevel": "Secundario y universitario básico",
       "publisher": {{ "@type": "Organization", "name": "Calculadora Científica", "url": "{BASE}/" }}
     }},
@@ -269,7 +272,8 @@ def card(title, rows, links, note):
     return f'      <section class="surface rounded-2xl fx-card">\n        <h2>{E(title)}</h2>\n{body}{nt}{lk}\n      </section>'
 
 
-PRINT_BTN = '<button id="fx-print" type="button" class="calc-btn calc-btn--op px-5 py-2.5 font-semibold no-print">🖨 Imprimir o guardar como PDF</button>'
+PRINT_BTN = '<button id="fx-print" type="button" class="calc-btn calc-btn--op px-5 py-2.5 font-semibold no-print">🖨 Imprimir</button>'
+DL_BTN = '<a href="/formularios/pdf/formulario-{slug}.pdf" download class="calc-btn calc-btn--op inline-block px-5 py-2.5 font-semibold no-print">⬇ Descargar PDF</a>'
 PRINT_JS = """<script>
   (function () {
     var b = document.getElementById("fx-print");
@@ -281,8 +285,8 @@ for sj in SUBJECTS:
     cards = "\n".join(card(*sec) for sec in sj["sections"])
     main = f"""    <h1 class="font-display font-extrabold text-2xl sm:text-3xl">{E(sj['h1'])}</h1>
     <p class="fx-intro mt-2 text-[var(--color-text-muted)] leading-relaxed">{E(sj['intro'])}</p>
-    <p class="mt-4 no-print">{PRINT_BTN}</p>
-    <p class="mt-2 text-xs text-[var(--color-text-muted)] no-print">Está pensado para A4 en dos columnas. En el cuadro de impresión elegí "Guardar como PDF" para descargarlo. Los enlaces a las calculadoras y guías no se imprimen.</p>
+    <p class="mt-4 no-print flex flex-wrap gap-3">{DL_BTN.format(slug=sj['slug'])}{PRINT_BTN}</p>
+    <p class="mt-2 text-xs text-[var(--color-text-muted)] no-print">PDF de una hoja A4 (unos 200 KB), listo para imprimir o compartir. También podés usar "Imprimir" y elegir "Guardar como PDF". Los enlaces a las calculadoras y guías están solo en esta página.</p>
     <div class="fx-grid mt-6">
 {cards}
     </div>
@@ -293,7 +297,8 @@ for sj in SUBJECTS:
       <p class="mt-2">Otros formularios: <a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/">ver todos</a>.</p>
     </section>
     {PRINT_JS}"""
-    make_page(sj["slug"], sj["title"], sj["desc"], sj["h1"], main, sj["h1"], [("Inicio", "/"), ("Formularios", "/formularios/"), (sj["h1"], f"/formularios/{sj['slug']}/")])
+    make_page(sj["slug"], sj["title"], sj["desc"], sj["h1"], main, sj["h1"], [("Inicio", "/"), ("Formularios", "/formularios/"), (sj["h1"], f"/formularios/{sj['slug']}/")],
+              pdf=f"/formularios/pdf/formulario-{sj['slug']}.pdf")
 
 # ---------------------------------------------------------------- índice
 cards_idx = "\n".join(
@@ -304,16 +309,23 @@ cards_idx = "\n".join(
         <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-primary-link)]">Abrir formulario →</span>
       </a>"""
     for sj in SUBJECTS)
+pdf_list = "\n".join(f'        <li><a class="text-[var(--color-primary-link)] hover:underline" href="/formularios/pdf/formulario-{sj["slug"]}.pdf" download>⬇ {E(sj["h1"])} (PDF)</a></li>' for sj in SUBJECTS)
 idx_main = f"""    <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Formularios para imprimir</h1>
     <p class="mt-2 text-[var(--color-text-muted)] leading-relaxed">Hojas de fórmulas por materia, listas para imprimir en A4 o guardar como PDF. Gratis, sin registro, con las unidades y condiciones de cada fórmula. Cada tema enlaza a la calculadora que hace la cuenta paso a paso y a la guía con ejemplos resueltos.</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
 {cards_idx}
     </div>
     <section class="mt-8 surface rounded-2xl p-5 text-sm text-[var(--color-text-muted)] leading-relaxed">
+      <h2 class="font-display font-semibold text-lg text-[var(--color-text)] mb-2">Descargas directas (PDF, una hoja A4)</h2>
+      <ul class="space-y-1">
+{pdf_list}
+      </ul>
+    </section>
+    <section class="mt-4 surface rounded-2xl p-5 text-sm text-[var(--color-text-muted)] leading-relaxed">
       <h2 class="font-display font-semibold text-lg text-[var(--color-text)] mb-1">Para docentes y estudiantes</h2>
       <ul class="list-disc list-inside space-y-1">
         <li>Podés imprimir las hojas para tus clases o compartir el enlace en el aula virtual: no hace falta registrarse.</li>
-        <li>Para guardar un PDF, usá "Imprimir" y elegí "Guardar como PDF" como destino.</li>
+        <li>Los PDF se pueden descargar, imprimir y compartir libremente; si los usás en clase, agradecemos que cites calculadoracientifica.com.ar.</li>
         <li>Si falta una fórmula o hay algún error, escribinos desde <a class="text-[var(--color-primary-link)] hover:underline" href="/contacto/">Contacto</a>.</li>
       </ul>
     </section>"""

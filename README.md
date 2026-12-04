@@ -662,6 +662,11 @@ header, footer y scripts), con estilos de impresión inline (A4, dos columnas, b
 Cada tarjeta enlaza a la calculadora y a la guía del tema (`audit-links.py` verifica que todos los enlaces existan). Se agregaron al sitemap, y la home
 tiene un banner. Son material propio y fácil de enlazar para docentes (ver `docs/difusion.md`). Para sumar una fórmula, editar la lista de la materia
 en el script y regenerar (ojo: regenerar reescribe esas 6 páginas).
+**PDF descargables** (`formularios/pdf/formulario-<materia>.pdf`, una hoja A4 cada uno, ~200 KB): los genera `scripts/build-formularios-pdf.py`
+imprimiendo cada página con Edge/Chrome en modo headless (mismas reglas `@media print`, sin encabezado ni pie del navegador) contra el sitio
+servido en local (`http://localhost:8099`). Se commitean porque el sitio es estático. **Cada vez que cambie `build-formularios.py`: correr ese script,
+luego `build-formularios-pdf.py`, y revisar que cada PDF siga teniendo 1 página.** Cada formulario tiene botones "Descargar PDF" e "Imprimir";
+el índice lista las descargas directas; el JSON-LD referencia el PDF (`encoding`).
 
 ## Cuentas de usuario (2026-11-12)
 

@@ -48,6 +48,7 @@
       "inLanguage": "es-AR",
       "learningResourceType": "Formulario",
       "isAccessibleForFree": true,
+      "encoding": { "@type": "MediaObject", "contentUrl": "https://www.calculadoracientifica.com.ar/formularios/pdf/formulario-quimica.pdf", "encodingFormat": "application/pdf" },
       "educationalLevel": "Secundario y universitario básico",
       "publisher": { "@type": "Organization", "name": "Calculadora Científica", "url": "https://www.calculadoracientifica.com.ar/" }
     },
@@ -75,16 +76,16 @@
 .fx-links a { color: var(--color-primary-link); text-decoration: underline; }
 .fx-note { margin-top: .4rem; font-size: .78rem; color: var(--color-text-muted); }
 @media print {
-  @page { size: A4; margin: 11mm; }
+  @page { size: A4; margin: 9mm; }
   header, footer, #back-to-home, #back-to-top, .no-print, nav[aria-label="Breadcrumb"], .cc-acc-btn, .cc-acc-wrap, .cc-ad { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   main { max-width: none !important; padding: 0 !important; }
-  h1 { font-size: 15pt !important; margin: 0 0 3mm !important; color: #000 !important; }
+  h1 { font-size: 14pt !important; margin: 0 0 2mm !important; color: #000 !important; }
   .fx-intro { display: none; }
-  .fx-grid { columns: 2; column-gap: 7mm; }
-  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 2.2mm 3mm; margin-bottom: 3.5mm; border-radius: 3px !important; }
-  .fx-card h2 { font-size: 9.5pt; color: #000 !important; }
-  .fx-row { font-size: 7.8pt; padding: .6mm 0; border-color: #bbb; }
+  .fx-grid { columns: 2; column-gap: 6mm; margin-top: 0 !important; }
+  .fx-card { background: #fff !important; border: 1px solid #888 !important; box-shadow: none !important; padding: 1.6mm 2.6mm; margin-bottom: 2.4mm; border-radius: 3px !important; }
+  .fx-card h2 { font-size: 9pt; margin-bottom: .8mm; color: #000 !important; }
+  .fx-row { font-size: 7.3pt; padding: .35mm 0; border-color: #bbb; }
   .fx-l, .fx-f { color: #000 !important; }
   .fx-links, .fx-note { display: none; }
   .fx-print-foot { display: block !important; font-size: 7pt; color: #444; margin-top: 2mm; }
@@ -120,8 +121,8 @@
     </nav>
     <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Formulario de Química</h1>
     <p class="fx-intro mt-2 text-[var(--color-text-muted)] leading-relaxed">Las fórmulas y constantes de química general en una hoja. Cada tarjeta enlaza a la calculadora y a la guía con ejemplos resueltos.</p>
-    <p class="mt-4 no-print"><button id="fx-print" type="button" class="calc-btn calc-btn--op px-5 py-2.5 font-semibold no-print">🖨 Imprimir o guardar como PDF</button></p>
-    <p class="mt-2 text-xs text-[var(--color-text-muted)] no-print">Está pensado para A4 en dos columnas. En el cuadro de impresión elegí "Guardar como PDF" para descargarlo. Los enlaces a las calculadoras y guías no se imprimen.</p>
+    <p class="mt-4 no-print flex flex-wrap gap-3"><a href="/formularios/pdf/formulario-quimica.pdf" download class="calc-btn calc-btn--op inline-block px-5 py-2.5 font-semibold no-print">⬇ Descargar PDF</a><button id="fx-print" type="button" class="calc-btn calc-btn--op px-5 py-2.5 font-semibold no-print">🖨 Imprimir</button></p>
+    <p class="mt-2 text-xs text-[var(--color-text-muted)] no-print">PDF de una hoja A4 (unos 200 KB), listo para imprimir o compartir. También podés usar "Imprimir" y elegir "Guardar como PDF". Los enlaces a las calculadoras y guías están solo en esta página.</p>
     <div class="fx-grid mt-6">
       <section class="surface rounded-2xl fx-card">
         <h2>Mol y masa molar</h2>

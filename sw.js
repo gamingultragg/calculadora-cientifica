@@ -2,7 +2,7 @@
  * Estrategia: precarga del sitio (páginas + CSS + JS) para que funcione sin conexión;
  * red primero con respaldo en caché; tipografías de Google en caché "stale-while-revalidate".
  * No intercepta anuncios, analítica ni nada de otros orígenes (salvo las tipografías). */
-const VERSION = "fccb183e94";
+const VERSION = "80e89916f8";
 const CACHE = "cc-" + VERSION;
 const FONTS = "cc-fonts-v1";
 const PRECACHE = [
@@ -199,6 +199,12 @@ const PRECACHE = [
  "/guias/error-absoluto-relativo-y-porcentual/",
  "/guias/propiedades-coligativas-crioscopia-y-ebulloscopia/",
  "/guias/como-calcular-la-pendiente-de-una-rampa/",
+ "/formularios/",
+ "/formularios/matematica/",
+ "/formularios/fisica/",
+ "/formularios/quimica/",
+ "/formularios/estadistica/",
+ "/formularios/finanzas/",
  "/sobre-nosotros/",
  "/contacto/",
  "/privacidad/",

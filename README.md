@@ -654,6 +654,15 @@ existentes (se revisó antes que no hubiera nada equivalente):
   verificó con un cálculo independiente en Node antes de cargarla.
 - Verificado: 84 pruebas (73 de lógica + 11 de la API), cada ejemplo contra la calculadora en el navegador y sin desborde a 375 px.
 
+## Formularios imprimibles (2026-12-04)
+
+`/formularios/` (índice) y 5 hojas de fórmulas por materia: **matemática, física, química, estadística y probabilidad, finanzas y vida cotidiana**
+(239 fórmulas con sus unidades y condiciones). Generadas con `scripts/build-formularios.py` a partir del molde de `/sobre-nosotros/` (mismo head,
+header, footer y scripts), con estilos de impresión inline (A4, dos columnas, blanco y negro; el botón "Imprimir o guardar como PDF" usa `window.print()`).
+Cada tarjeta enlaza a la calculadora y a la guía del tema (`audit-links.py` verifica que todos los enlaces existan). Se agregaron al sitemap, y la home
+tiene un banner. Son material propio y fácil de enlazar para docentes (ver `docs/difusion.md`). Para sumar una fórmula, editar la lista de la materia
+en el script y regenerar (ojo: regenerar reescribe esas 6 páginas).
+
 ## Cuentas de usuario (2026-11-12)
 
 Cuentas **opcionales** con ingreso con Google y con mail + contraseña, aceptación de los términos y sincronización de favoritas,

@@ -286,6 +286,10 @@ details.help-accordion > summary { min-height: 2.75rem; }
 .cc-acc-menu a, .cc-acc-menu button { display: block; width: 100%; text-align: left; padding: 0.6rem 0.7rem; border-radius: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text); background: none; border: 0; cursor: pointer; text-decoration: none; }
 .cc-acc-menu a:hover, .cc-acc-menu button:hover { background: var(--color-border); }
 @media (max-width: 420px) { .cc-acc-label { display: none; } .cc-acc-btn { padding: 0 0.6rem; } }
+.cc-install-btn { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.cc-install-btn:hover { filter: brightness(1.08); }
+@media (max-width: 560px) { .cc-install-label { display: none; } .cc-install-btn { width: 2.5rem; padding: 0; justify-content: center; } }
+
 
 .cc-modal { border: 1px solid var(--color-border); border-radius: 1.25rem; padding: 1.5rem; width: min(26rem, calc(100vw - 2rem)); background: var(--color-surface); color: var(--color-text); box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35); }
 .cc-modal::backdrop { background: rgba(2, 6, 23, 0.55); }

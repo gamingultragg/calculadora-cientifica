@@ -691,7 +691,8 @@ exportar y eliminar la cuenta desde `/cuenta/`. La API nunca la cachea el servic
 - Resend: dominio `calculadoracientifica.com.ar` verificado (DKIM `resend._domainkey`, CNAME `rsend` y `send`, DMARC `p=none`,
   cargados a mano en Cloudflare DNS). No se agregó el MX de recepción de Resend: chocaría con Cloudflare Email Routing, que reenvía
   `contacto@` al Gmail del dueño.
-- Cloudflare: regla de redirección 301 `https://calculadoracientifica.com.ar/*` → `https://www.calculadoracientifica.com.ar/${1}`
+- Cloudflare: regla de redirección 301 `https://calculadoracientifica.com.ar/*` → `https://www.calculadoracientifica.com.ar/${1}` (desde 2026-12-04 con la condición
+  `and http.request.uri.path ne "/ads.txt"`: el apex sirve `ads.txt` directo; con la redirección AdSense lo marcó "No se encuentra")
   (sin ella, apex y www son orígenes distintos con cookies y `localStorage` separados). Orígenes de Google autorizados: ambos.
 - Si un despliegue de Pages queda colgado en "Getting things ready…", un commit vacío lo destraba. Las variables y bindings se
   aplican recién en el siguiente despliegue.
